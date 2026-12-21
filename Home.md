@@ -13,4 +13,4 @@ WindowsAppClassifier detects and categorizes applications running concurrently i
 | Diagnose startup, access, or matching issues | [Troubleshooting](https://github.com/i218/WindowsAppClassifier/wiki/Troubleshooting) |
 | Prepare a catalog update | [Maintaining the Catalog](https://github.com/i218/WindowsAppClassifier/wiki/Maintaining-the-Catalog) |
 
-These guides cover [v1.2.0](https://github.com/i218/WindowsAppClassifier/releases/tag/v1.2.0), including both SDK packages and both standalone API ZIPs.
+The SDK installation guide uses version `1.2.1` from NuGet.org. Both standalone HTTP API ZIPs are available in the [v1.2.0 GitHub release](https://github.com/i218/WindowsAppClassifier/releases/tag/v1.2.0).
