@@ -1,6 +1,12 @@
 # Privacy and diagnostics
 
-The core keeps the state needed for live snapshots and changes. It collects no telemetry, activity history, or usage metrics and makes no outbound requests. Snapshots omit process IDs, executable paths, launch arguments, and raw version resources. A Windows session's application names and categories can still reveal activity. Connected services are responsible for handling the data they receive.
+The process monitor keeps the state needed for live snapshots and changes. It collects no telemetry, activity history, or usage metrics. Monitoring uses local data. Snapshots omit process IDs, executable paths, launch arguments, and raw version resources. A Windows session's application names and categories can still reveal activity. Connected services are responsible for handling and retaining the data they receive.
+
+The Online edition can make one HTTPS GET per explicit catalog load to a fixed public GitHub URL. The request carries no process or activity data. GitHub can see standard connection metadata, such as the client IP. Downloaded rules are kept in memory.
+
+The optional Minecraft Java detector briefly reads the command line of Java processes in the monitored Windows session. It checks the client entry point, clears its argument buffers, and retains only a classification match. Command lines can contain sign-in data. They are never exposed in snapshots, written to diagnostics, or sent over the network.
+
+The optional [activity readers](https://github.com/i218/WindowsAppClassifier/wiki/Activity-Status) are also host-controlled. OBS reads status over a configured loopback WebSocket. WASAPI queries local Windows capture-session metadata for a host-supplied process ID. The readers return state without recording audio or video, reading audio levels, or writing diagnostics. Supply any OBS password through trusted runtime configuration.
 
 ## Optional diagnostic recording
 

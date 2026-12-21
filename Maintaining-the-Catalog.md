@@ -1,12 +1,18 @@
 # Maintaining the application catalog
 
-The SDK embeds [catalog/rules.json](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/rules.json) at build time. Its sources are Scoop Main, Scoop Extras, and the WinGet Community Repository. The generator uses confirmed portable executable names or pairs of product and publisher metadata. It excludes ambiguous identities and avoids treating installer file names as application executables. The running SDK reads local data only.
+The SDK embeds [catalog/rules.json](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/rules.json) in both editions at build time. Its sources are Scoop Main, Scoop Extras, and the WinGet Community Repository. The generator uses confirmed portable executable names or pairs of product and publisher metadata. It excludes ambiguous identities and avoids treating installer file names as application executables.
+
+Maintain exact, individually reviewed executable rules in [catalog/manual-rules.json](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/manual-rules.json). Offline embeds a fixed copy. Online can fetch the current file through an explicit call or API opt-in. Neither scan loop checks for updates.
 
 The [source manifest](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/sources.json) records revision pins, SHA-256 archive digests, and counts. Third-party terms are recorded in [catalog/THIRD-PARTY-NOTICES.txt](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/THIRD-PARTY-NOTICES.txt).
 
 ## Review updates on GitHub
 
 **Catalog update review** runs daily at 04:23 UTC and can also be run manually on `main`. The `preview` option checks the proposed patch and displays its summary. Publishing a review PR requires the `CATALOG_PR_ENABLED=true` repository variable and repository permission for Actions to create PRs with the built-in `GITHUB_TOKEN`. One existing update PR blocks the creation of another. Review and merging are manual.
+
+## Review Minecraft launch signatures
+
+Both editions embed [catalog/minecraft-java.json](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/minecraft-java.json). The [Minecraft metadata watch workflow](https://github.com/i218/WindowsAppClassifier/actions/workflows/minecraft-metadata-watch.yml) checks public launch metadata and source for Mojang, Fabric, Quilt, Forge, NeoForge, Prism Launcher, and MultiMC on `main` daily at 05:41 UTC or on manual dispatch. It reports uncovered signatures and unavailable sources in the job summary. Review the upstream evidence before changing the signature table. The workflow has read-only access and does not patch the table. Installed monitors use the embedded table locally.
 
 ## Prepare a review patch locally
 

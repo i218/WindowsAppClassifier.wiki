@@ -3,6 +3,7 @@
 - [Getting Started](https://github.com/i218/WindowsAppClassifier/wiki/Getting-Started)
 - [C# SDK](https://github.com/i218/WindowsAppClassifier/wiki/CSharp-SDK)
 - [Local HTTP API](https://github.com/i218/WindowsAppClassifier/wiki/Local-HTTP-API)
+- [Activity Status](https://github.com/i218/WindowsAppClassifier/wiki/Activity-Status)
 
 **Reference**
 - [Rules and Providers](https://github.com/i218/WindowsAppClassifier/wiki/Rules-and-Providers)

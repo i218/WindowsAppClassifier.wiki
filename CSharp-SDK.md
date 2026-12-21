@@ -1,8 +1,6 @@
 # C# SDK
 
-## Capture one snapshot from main
-
-`CaptureAsync` and `ObserveAsync` are available from the current source branch. They are newer than release 1.0.0.
+## Capture one snapshot
 
 ```csharp
 using WindowsAppClassifier;
@@ -16,7 +14,7 @@ bool gameIsRunning = snapshot.Apps.Any(app => app.Category == AppCategories.Game
 
 `CaptureAsync` waits for the first successful scan and stops before returning. Use a timeout when the caller needs a bounded wait. A monitor can be used again after a capture finishes.
 
-## Observe changes from main
+## Observe changes
 
 ```csharp
 using WindowsAppClassifier;
@@ -31,9 +29,9 @@ await foreach (var update in monitor.ObserveAsync(stoppingToken))
 
 Cancelling or leaving the loop stops the scan. Call only one owning method on each monitor at a time. Additional consumers can use `WatchAsync` with their own cancellation tokens while the scan is active.
 
-## Host-managed lifetime and release 1.0.0
+## Host-managed lifetime
 
-Use `RunAsync` once to own the scan separately from subscriptions. Each caller of `WatchAsync` controls only its subscription. This pattern also works with release 1.0.0.
+Use `RunAsync` once to own the scan separately from subscriptions. Each caller of `WatchAsync` controls only its subscription.
 
 ```csharp
 using WindowsAppClassifier;
@@ -68,4 +66,18 @@ In both examples, `ApplyLiveState` belongs to the host. Dispatch UI state change
 - Slow subscribers can miss intermediate states. Use each snapshot as the complete current state. Create a new subscription after a monitor restart.
 - A record contains an opaque ID, display name, category, and optional local provider metadata. Its ID is stable until the record disappears from a successful scan or the monitor stops.
 
-The [console example](https://github.com/i218/WindowsAppClassifier/tree/main/examples/DirectIntegration) includes Ctrl+C shutdown. See [Rules and Providers](https://github.com/i218/WindowsAppClassifier/wiki/Rules-and-Providers) for custom categories.
+## Load the GitHub catalog explicitly
+
+With the Online package, the host can load the public executable rules once before creating the monitor. If the fetch fails or the catalog is invalid, keep the generated rules already bundled in that package.
+
+```csharp
+using WindowsAppClassifier;
+
+var bundled = new AppRules();
+var rules = await bundled.TryWithGitHubCatalogAsync(stoppingToken) ?? bundled;
+var monitor = new AppMonitor(rules);
+```
+
+The method makes one request per call and holds the downloaded rules in memory. Monitoring does not refresh them automatically.
+
+The [console example](https://github.com/i218/WindowsAppClassifier/tree/v1.2.0/examples/DirectIntegration) includes Ctrl+C shutdown. For custom categories, see [Rules and Providers](https://github.com/i218/WindowsAppClassifier/wiki/Rules-and-Providers). For separate OBS and WASAPI reads, see [Activity Status](https://github.com/i218/WindowsAppClassifier/wiki/Activity-Status).
