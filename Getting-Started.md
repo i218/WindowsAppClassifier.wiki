@@ -38,4 +38,4 @@ The console example starts the monitor in its current Windows session and exits 
 
 ## Install the optional HTTP API
 
-Download the Offline or Online API ZIP from [GitHub Releases](https://github.com/i218/WindowsAppClassifier/releases/tag/v1.2.0) and follow the [Local HTTP API](https://github.com/i218/WindowsAppClassifier/wiki/Local-HTTP-API) guide.
+Download the Offline or Online API ZIP from the [API 1.2.1 GitHub release](https://github.com/i218/WindowsAppClassifier/releases/tag/api-v1.2.1) and follow the [Local HTTP API](https://github.com/i218/WindowsAppClassifier/wiki/Local-HTTP-API) guide.
