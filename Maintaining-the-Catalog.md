@@ -6,9 +6,9 @@ Maintain exact, individually reviewed executable rules in [catalog/manual-rules.
 
 The [source manifest](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/sources.json) records revision pins, SHA-256 archive digests, and counts. Third-party terms are recorded in [catalog/THIRD-PARTY-NOTICES.txt](https://github.com/i218/WindowsAppClassifier/blob/main/catalog/THIRD-PARTY-NOTICES.txt).
 
-## Review updates on GitHub
+## Automatic updates on GitHub
 
-**Catalog update review** runs daily at 04:23 UTC and can also be run manually on `main`. The `preview` option checks the proposed patch and displays its summary. Publishing a review PR requires the `CATALOG_PR_ENABLED=true` repository variable and repository permission for Actions to create PRs with the built-in `GITHUB_TOKEN`. One existing update PR blocks the creation of another. Review and merging are manual.
+**Catalog update review** runs daily at 04:23 UTC and can also be run manually on `main`. The `preview` option checks the proposed patch and displays its summary. Publishing an update PR requires the `CATALOG_PR_ENABLED=true` repository variable and repository permission for Actions to create PRs with the built-in `GITHUB_TOKEN`. The workflow merges its update PR automatically when it does not conflict with `main`. A conflicting PR stays open with a warning in the run, and an open update PR blocks the creation of another. The next run retries it. Convert an update PR to a draft to hold it.
 
 ## Review Minecraft launch signatures
 
